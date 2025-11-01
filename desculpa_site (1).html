@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Desculpa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #6a0dad;
+      --card: rgba(255,255,255,0.85);
+      --text: #ffffff;
+      --muted: #d4b3f5;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;overflow:hidden;}
+    body{
+      font-family:"Inter",sans-serif;
+      background:linear-gradient(180deg,var(--bg),#8a2be2 70%);
+      color:var(--text);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+      position:relative;
+    }
+    .wrap{
+      max-width:880px;
+      width:100%;
+      background:var(--card);
+      border-radius:18px;
+      padding:48px;
+      box-shadow:0 10px 30px rgba(23,35,47,0.12);
+      backdrop-filter:blur(10px);
+      text-align:center;
+      opacity:0;
+      transform:translateY(20px) scale(0.98);
+      transition:opacity 1.2s ease,transform 1.2s ease;
+      z-index:1;
+    }
+    .wrap.visible{opacity:1;transform:none;}
+    h1{font-family:'Merriweather',serif;font-size:50px;margin-bottom:16px;color:#fff;text-shadow:0 0 6px rgba(0,0,0,0.6);}
+    p.lead{font-size:18px;line-height:1.6;color:var(--muted);margin:0 auto 28px;max-width:680px;}
+    .quote{font-family:'Merriweather',serif;font-size:20px;line-height:1.7;margin:24px auto 36px;color:#f3e6ff;white-space:pre-wrap;text-align:left;}
+    .controls{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:8px;}
+    .btn{padding:12px 18px;border-radius:12px;border:1px solid rgba(255,255,255,0.3);background:transparent;cursor:pointer;font-weight:600;font-size:15px;transition:transform 160ms ease, box-shadow 160ms ease;color:#fff;}
+    .btn.primary{background:linear-gradient(180deg,#b19cd9,#a065d1);box-shadow:0 6px 18px rgba(0,0,0,0.3);}
+    .final-message{opacity:0;font-family:'Merriweather',serif;font-size:22px;color:#fff;margin-top:32px;animation:fadeInText 3s ease forwards;animation-delay:8s;text-shadow:0 0 6px rgba(0,0,0,0.4);}
+
+    @keyframes fadeInText{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+    /* Hearts animation */
+    .heart{
+      position:absolute;
+      width:20px;
+      height:20px;
+      background-color:#d8b3ff;
+      transform:rotate(45deg);
+      left:50%;
+      bottom:0;
+      animation:rise 5s linear infinite;
+      opacity:0.8;
+      z-index:0;
+    }
+    .heart:before,.heart:after{content:'';position:absolute;width:20px;height:20px;background-color:#d8b3ff;border-radius:50%;}
+    .heart:before{top:-10px;left:0;}
+    .heart:after{left:-10px;top:0;}
+    @keyframes rise{0%{transform:translateX(0) translateY(0) rotate(45deg);opacity:0.8;}50%{opacity:1;}100%{transform:translateX(calc(-200px + 400px*var(--rand))) translateY(-800px) rotate(45deg);opacity:0;}}
+
+    /* Balloon animation */
+    .balloon{
+      position:absolute;
+      width:80px;
+      height:80px;
+      border-radius:50%;
+      animation:floatSide 10s ease-in-out infinite;
+      z-index:0;
+    }
+    @keyframes floatSide{
+      0%{transform:translateX(0) translateY(0);}50%{transform:translateX(calc(50px - 100px*var(--rand))) translateY(-400px);}100%{transform:translateX(0) translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap visible" id="wrap">
+    <h1>Desculpa</h1>
+    <p class="lead">Um espaço para dizer o que ficou sem coragem de falar. Simples, sincero e com carinho — não para reviver o passado, mas para demonstrar arrependimento verdadeiro.</p>
+
+    <div class="quote" id="letter">“Eu sei que o tempo que vivemos foi curto, mas foi intenso. Nada do que senti foi passageiro. Eu errei em algumas escolhas, e talvez em algumas palavras também. Não quero voltar ao que foi, mas quero te dizer que sinto muito — de verdade. Você marcou minha vida de um jeito que nem o tempo vai apagar.
+
+Se um dia ler isso, espero que entenda: minha intenção sempre foi o bem, mesmo quando eu não soube demonstrar.”</div>
+
+    <div class="controls">
+      <button class="btn primary" id="playBtn">Ouvir meu coração ▶</button>
+      <button class="btn" id="copyBtn">Copiar carta</button>
+    </div>
+
+    <div class="final-message">Com amor, Khevyn 💙</div>
+
+    <footer>Feito com carinho e saudade • Música: Die With A Smile 🎵</footer>
+
+    <!-- YouTube hidden audio -->
+    <iframe id="bgAudio" style="display:none;" src="https://www.youtube.com/embed/kPa7bsKwL-c?autoplay=1&loop=1&playlist=kPa7bsKwL-c&mute=1" allow="autoplay"></iframe>
+  </main>
+
+  <script>
+    const wrap=document.getElementById('wrap');
+    const bgAudio=document.getElementById('bgAudio');
+
+    // Hearts generation
+    for(let i=0;i<25;i++){
+      let heart=document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left=Math.random()*100+'%';
+      heart.style.setProperty('--rand',Math.random());
+      heart.style.width=(10+Math.random()*20)+'px';
+      heart.style.height=(10+Math.random()*20)+'px';
+      document.body.appendChild(heart);
+    }
+
+    // Balloons generation with updated BTS images
+    const balloonImgs=[
+      'https://i.pinimg.com/736x/1e/2d/c1/1e2dc19f0d880f7ddfc18c5b97edc352.jpg',
+      'https://i.pinimg.com/736x/b2/5f/69/b25f69f5971ae0fbd27d1912405163b9.jpg',
+      'https://wallpapers.com/images/thumbnail/sad-stitch-mx8myn6f7gq1ccw1.webp',
+      'https://i.pinimg.com/736x/1a/6e/a9/1a6ea9719ec8f7445c530c21cc5c8847.jpg',
+      'https://i.pinimg.com/474x/95/db/c7/95dbc7099f82bc680173c1a1f4c29171.jpg',
+      'https://i.pinimg.com/736x/f0/9f/af/f09fafe4a4923d654c0e2ea881b28188.jpg'
+    ];
+
+    balloonImgs.forEach(src=>{
+      let balloon=document.createElement('img');
+      balloon.src=src;
+      balloon.classList.add('balloon');
+      balloon.style.left=Math.random()*90+'%';
+      balloon.style.bottom=Math.random()*100+'px';
+      balloon.style.setProperty('--rand',Math.random());
+      document.body.appendChild(balloon);
+    });
+
+    window.addEventListener('load',()=>{
+      wrap.classList.add('visible');
+      bgAudio.src = "https://www.youtube.com/embed/kPa7bsKwL-c?autoplay=1&loop=1&playlist=kPa7bsKwL-c&mute=0";
+    });
+
+    const playBtn=document.getElementById('playBtn');
+    let isPlaying = false;
+    playBtn.addEventListener('click',()=>{
+      if(!isPlaying){
+        bgAudio.src = "https://www.youtube.com/embed/kPa7bsKwL-c?autoplay=1&loop=1&playlist=kPa7bsKwL-c&mute=0";
+        playBtn.textContent='Pausar a música ▮▮';
+        isPlaying = true;
+      } else {
+        bgAudio.src = "https://www.youtube.com/embed/kPa7bsKwL-c?autoplay=0";
+        playBtn.textContent='Ouvir meu coração ▶';
+        isPlaying = false;
+      }
+    });
+
+    document.getElementById('copyBtn').addEventListener('click',async()=>{
+      const text=document.getElementById('letter').innerText.trim();
+      try{await navigator.clipboard.writeText(text);alert('Carta copiada!');}catch(e){alert('Não foi possível copiar.');}
+    });
+  </script>
+</body>
+</html>
